@@ -156,7 +156,7 @@ Log::_modulePath() const
 #elif defined(__linux__)
 	const std::string procFile = "/proc/" + std::to_string(::getpid()) + "/exe";
 
-	int         readed {- 1};
+	ssize_t     readed {- 1};
 	std::string filePath(PATH_MAX, '\0');
 
 	for ( ; ; ) {
