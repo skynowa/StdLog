@@ -29,7 +29,7 @@ Log::Log() :
 inline
 Log::~Log()
 {
-	std::cout << std::endl;
+	_output << std::endl;
 }
 //-------------------------------------------------------------------------------------------------
 
@@ -46,6 +46,21 @@ Log::operator << (
 	const T &a_value
 )
 {
+	using value_t = std::decay_t<T>;
+
+	if constexpr (
+		std::is_same_v<value_t, std::ios_base &(*)(std::ios_base &)> ||
+		std::is_same_v<value_t, decltype(std::setw(0))> ||
+		std::is_same_v<value_t, decltype(std::setfill(' '))> ||
+		std::is_same_v<value_t, decltype(std::setprecision(0))> ||
+		std::is_same_v<value_t, decltype(std::setbase(0))> ||
+		std::is_same_v<value_t, decltype(std::setiosflags(std::ios_base::dec))> ||
+		std::is_same_v<value_t, decltype(std::resetiosflags(std::ios_base::dec))>)
+	{
+		_output << a_value;
+		return *this;
+	}
+
 	if (_isBol) {
 		_isBol = false;
 
@@ -54,19 +69,23 @@ Log::operator << (
 		const std::string &dateTime = _currentDateTime();
 		const std::string &level    = _levelString(_level);
 
-		std::cout
+		std::ostream header( _output.rdbuf() );
+		header
 			<< module   << _delimiter
 			<< app      << (!_appName.empty() ? _delimiter : "")
 			<< dateTime << _delimiter
 			<< level;
 	}
 
+	// Unformatted output preserves std::setw for the value.
+	_output.write(_delimiter.data(), static_cast<std::streamsize>(_delimiter.size()));
+
 #if QT_VERSION
 	if constexpr (std::is_same_v<T, QString>) {
-		std::cout << _delimiter << a_value.toStdString();
+		_output << a_value.toStdString();
 	} else {
 #endif
-		std::cout << _delimiter << a_value;
+		_output << a_value;
 #if QT_VERSION
 	}
 #endif
@@ -79,7 +98,7 @@ Log::operator << (
 	std::ostream &(*a_manipulator)(std::ostream &)
 )
 {
-	std::cout << a_manipulator;
+	_output << a_manipulator;
 
 	if (a_manipulator == static_cast<std::ostream &(*)(std::ostream &)>(std::endl)) {
 		_isBol = true;

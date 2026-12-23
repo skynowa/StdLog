@@ -34,7 +34,9 @@
 // STL
 #include <string>
 #include <map>
+#include <iomanip>
 #include <iostream>
+#include <type_traits>
 #include <algorithm>
 
 // Qt
@@ -96,7 +98,10 @@ private:
 	std::string _modulePath() const;
 		///< Get module path
 
-	bool _isBol {true};
+	std::ostream _output { std::cout.rdbuf() };
+		///< TODO: add doc
+	bool         _isBol {true};
+		///< Check begin of line
 };
 //-------------------------------------------------------------------------------------------------
 
