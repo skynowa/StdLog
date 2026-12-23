@@ -102,13 +102,13 @@ Log::_levelString(
 ) const
 {
 	switch (a_level) {
-	case Level::Off:     return "Off";
-	case Level::Trace:   return "Trace";
-	case Level::Debug:   return "Debug";
-	case Level::Info:    return "Info";
-	case Level::Warning: return "Warning";
-	case Level::Error:   return "Error";
-	case Level::Fatal:   return "Fatal";
+	case Level::Off:     return "🔇";
+	case Level::Trace:   return "🔍";
+	case Level::Debug:   return "🐛";
+	case Level::Info:    return "ℹ️";
+	case Level::Warning: return "⚠️";
+	case Level::Error:   return "❌";
+	case Level::Fatal:   return "💀";
 	}
 
 	return {};
