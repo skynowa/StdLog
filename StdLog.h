@@ -64,9 +64,9 @@ public:
 		Fatal   = 6
 	};
 
-	Log();
-	Log(const std::string &appName, const Level level, const std::string &delimiter);
-   ~Log();
+			 Log();
+			 Log(const std::string &appName, const Level level, const std::string &delimiter);
+	virtual ~Log();
 
 	Log(const Log &) = delete;
 	Log(Log &&) = delete;
