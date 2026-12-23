@@ -50,13 +50,13 @@ Log::operator << (
 		_isBol = false;
 
 		const std::string &module   = "[" + _modulePath() + "]";
-		const std::string &app      = "[" + _appName + "]";
-		const std::string &dateTime = _currentDateTime() ;
+		const std::string &app      = !_appName.empty() ? "[" + _appName + "]" : "";
+		const std::string &dateTime = _currentDateTime();
 		const std::string &level    = _levelString(_level);
 
 		std::cout
 			<< module   << _delimiter
-			<< app      << _delimiter
+			<< app      << (!_appName.empty() ? _delimiter : "")
 			<< dateTime << _delimiter
 			<< level;
 	}
